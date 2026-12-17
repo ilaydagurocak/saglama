@@ -1,0 +1,7 @@
+openai==3.26.1
+websockets==15.0.1
+pint==0.26.2
+flexcache==0.3
+flexparser==0.4
+platformdirs==4.15.1
+typing_extensions==4.16.0

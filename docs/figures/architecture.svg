@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b4f5c"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="620" fill="#ffffff"/>
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#1d2130">Sağlama: a verification-first harness for PLE</text>
+  <text x="30" y="64" font-size="13" fill="#5b6070">The PLE minimal loop, plus model-independent guards that check the work before the agent may finish</text>
+
+  <!-- Evaluator side -->
+  <rect x="30" y="100" width="200" height="110" rx="12" fill="#eef1f7" stroke="#9aa3b5"/>
+  <text x="130" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2130">PLE evaluator</text>
+  <text x="130" y="158" text-anchor="middle" font-size="12" fill="#4b4f5c">sends the task, runs</text>
+  <text x="130" y="175" text-anchor="middle" font-size="12" fill="#4b4f5c">exec · read · write · http</text>
+  <text x="130" y="192" text-anchor="middle" font-size="12" fill="#4b4f5c">6 h limit per task</text>
+
+  <rect x="30" y="300" width="200" height="130" rx="12" fill="#eef1f7" stroke="#9aa3b5"/>
+  <text x="130" y="335" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2130">Task container</text>
+  <text x="130" y="358" text-anchor="middle" font-size="12" fill="#4b4f5c">drawings, specs, sheets</text>
+  <text x="130" y="375" text-anchor="middle" font-size="12" fill="#4b4f5c">MCP apps (docs, email, CAD)</text>
+  <text x="130" y="392" text-anchor="middle" font-size="12" fill="#4b4f5c">deliverables written here</text>
+  <text x="130" y="409" text-anchor="middle" font-size="12" fill="#4b4f5c">no network</text>
+  <line x1="130" y1="212" x2="130" y2="298" stroke="#4b4f5c" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+
+  <!-- Harness container -->
+  <rect x="280" y="90" width="580" height="500" rx="16" fill="#f7f5ff" stroke="#7c6cf0" stroke-width="1.6"/>
+  <text x="300" y="118" font-size="15" font-weight="700" fill="#3a2fb0">Sağlama harness (serve container: serve.py → harness.py)</text>
+  <line x1="232" y1="150" x2="278" y2="150" stroke="#4b4f5c" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="255" y="142" text-anchor="middle" font-size="10" fill="#4b4f5c">WebSocket</text>
+
+  <!-- Agent loop -->
+  <rect x="300" y="135" width="300" height="120" rx="12" fill="#ffffff" stroke="#7c6cf0"/>
+  <text x="450" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2130">Agent loop (from PLE minimal)</text>
+  <text x="450" y="185" text-anchor="middle" font-size="12" fill="#4b4f5c">model call → tool calls → results</text>
+  <text x="450" y="203" text-anchor="middle" font-size="12" fill="#4b4f5c">retries · context trimming</text>
+  <text x="450" y="221" text-anchor="middle" font-size="12" fill="#4b4f5c">wrap-up 4 min before the limit</text>
+  <text x="450" y="241" text-anchor="middle" font-size="11" fill="#7c6cf0">every guard: on/off with SAGLAMA_* flags</text>
+
+  <!-- Tools -->
+  <rect x="300" y="280" width="300" height="150" rx="12" fill="#ffffff" stroke="#9aa3b5"/>
+  <text x="450" y="305" text-anchor="middle" font-size="14" font-weight="700" fill="#1d2130">Tools</text>
+  <text x="320" y="330" font-size="12" fill="#4b4f5c">bash · read_file · write_file</text>
+  <text x="320" y="352" font-size="12" fill="#1d2130" font-weight="600">calc</text>
+  <text x="356" y="352" font-size="12" fill="#4b4f5c">unit-aware (Pint); refuses</text>
+  <text x="356" y="368" font-size="12" fill="#4b4f5c">mismatched conversions</text>
+  <text x="320" y="392" font-size="12" fill="#1d2130" font-weight="600">mcp_find · mcp_call</text>
+  <text x="320" y="410" font-size="12" fill="#4b4f5c">the task's apps, without a 500 KB catalog</text>
+  <line x1="450" y1="257" x2="450" y2="278" stroke="#4b4f5c" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+  <line x1="298" y1="365" x2="232" y2="365" stroke="#4b4f5c" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="265" y="357" text-anchor="middle" font-size="10" fill="#4b4f5c">via evaluator</text>
+
+  <!-- Guards -->
+  <rect x="620" y="135" width="225" height="440" rx="12" fill="#fff8ec" stroke="#e0a43a"/>
+  <text x="732" y="160" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a00">Guards (guards/)</text>
+  <g font-size="12" fill="#4b4f5c">
+    <text x="638" y="188" font-weight="700" fill="#1d2130">1 Targets</text>
+    <text x="638" y="205">paths in the instruction,</text>
+    <text x="638" y="221">probed once at the start</text>
+    <text x="638" y="253" font-weight="700" fill="#1d2130">2 Early draft</text>
+    <text x="638" y="270">at 50% time: nudge if a</text>
+    <text x="638" y="286">deliverable is still missing</text>
+    <text x="638" y="318" font-weight="700" fill="#1d2130">3 Deliverable check</text>
+    <text x="638" y="335">before "done": exists, non-</text>
+    <text x="638" y="351">empty, changed, opens as its</text>
+    <text x="638" y="367">format (docx, xlsx, zip, ifc…)</text>
+    <text x="638" y="383">→ feedback, up to 2 rounds</text>
+    <text x="638" y="415" font-weight="700" fill="#1d2130">4 Checklist review</text>
+    <text x="638" y="432">once: the instruction's own</text>
+    <text x="638" y="448">requirements, item by item</text>
+    <text x="638" y="480" font-weight="700" fill="#1d2130">5 Final summary</text>
+    <text x="638" y="497">every deliverable named,</text>
+    <text x="638" y="513">with its size, for the judge</text>
+    <text x="638" y="545" font-weight="700" fill="#1d2130">Events</text>
+    <text x="638" y="562">[saglama] JSON lines → analysis</text>
+  </g>
+  <line x1="602" y1="195" x2="618" y2="195" stroke="#e0a43a" stroke-width="1.6" marker-start="url(#a)"/>
+
+  <!-- Model -->
+  <rect x="900" y="135" width="175" height="120" rx="12" fill="#eef7f1" stroke="#5aa875"/>
+  <text x="987" y="165" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2130">Model</text>
+  <text x="987" y="188" text-anchor="middle" font-size="12" fill="#4b4f5c">google-cloud/&lt;id&gt;</text>
+  <text x="987" y="206" text-anchor="middle" font-size="12" fill="#4b4f5c">via the egress proxy</text>
+  <text x="987" y="224" text-anchor="middle" font-size="12" fill="#4b4f5c">(OpenAI-compatible API)</text>
+  <line x1="862" y1="195" x2="898" y2="195" stroke="#4b4f5c" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="880" y="186" text-anchor="middle" font-size="10" fill="#4b4f5c">calls</text>
+
+  <text x="900" y="300" font-size="12" font-weight="700" fill="#1d2130">Measured on the 29 dev tasks</text>
+  <text x="900" y="320" font-size="12" fill="#4b4f5c">baseline vs. one guard at a</text>
+  <text x="900" y="336" font-size="12" fill="#4b4f5c">time vs. all, on two models:</text>
+  <text x="900" y="352" font-size="12" fill="#4b4f5c">score, tokens, cost, and why</text>
+  <text x="900" y="368" font-size="12" fill="#4b4f5c">tasks still fail</text>
+</svg>

@@ -1,0 +1,5 @@
+model,input_usd_per_mtok,cached_input_usd_per_mtok,output_usd_per_mtok
+google-cloud/gemini-3.8-flash,,,
+google-cloud/gemma-4-26b,,,
+google-cloud/gpt-oss-120b,,,
+google-cloud/claude-opus-5-5,,,

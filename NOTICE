@@ -1,0 +1,10 @@
+Sağlama
+Copyright 2026 İlayda Gürocak
+
+This project includes code from Physical-Engineering's Last Exam
+(https://github.com/google-research/ple), Copyright 2026 Google LLC,
+licensed under the Apache License, Version 2.0:
+
+- taskbridge.py: copied unchanged from sample_submissions/taskbridge.py.
+- harness.py: based on sample_submissions/minimal/serve.py; modified as
+  described at the top of the file.

@@ -1,0 +1,14 @@
+# The kit builds what git tracks plus untracked files git does not ignore.
+# Keys for local runs (--env-file) stay out of git and out of the build.
+*.env
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# dev-set runs and analysis output stay local
+runs/
+analysis/out/
+notes/
+*.ablate-backup
+.ruff_cache/

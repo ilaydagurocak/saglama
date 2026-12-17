@@ -1,0 +1,15 @@
+# Sağlama: a verification-first harness for Physical-Engineering's Last Exam.
+# Schema: docs/rules.md and AGENTS.md of google-research/ple (name: 2-39 chars, a-z 0-9 -).
+name: saglama
+# A low-cost model, so the guards' effect is measured where it matters most.
+# Any google-cloud/<id> from docs/models.md works; generate artifacts/ with the
+# same model_api you submit.
+model_api: google-cloud/gemini-3.8-flash
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  # "full" turns every guard on; "baseline" turns them all off (the plain
+  # minimal loop). Single SAGLAMA_* flags override the preset (guards/config.py).
+  SAGLAMA_PRESET: "full"
